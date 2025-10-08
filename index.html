@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Body Fat & BMR Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <div class="container">
+        <h1>💪 Body Fat & BMR Calculator</h1>
+
+        <div class="calculators">
+            <!-- Body Fat Calculator -->
+            <div class="card">
+                <h2>Body Fat Calculator</h2>
+                <form id="bf-form">
+                    <div class="input-group">
+                        <label>Sex:</label>
+                        <label><input type="radio" name="sex" value="male" checked /> Male</label>
+                        <label><input type="radio" name="sex" value="female" /> Female</label>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="age">Age (years):</label>
+                        <input type="number" id="age" placeholder="e.g. 25" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="height">Height (cm):</label>
+                        <input type="number" id="height" placeholder="e.g. 175" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="weight">Weight (kg):</label>
+                        <input type="number" id="weight" placeholder="e.g. 70" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="neck">Neck (cm):</label>
+                        <input type="number" id="neck" placeholder="e.g. 38" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="waist">Waist (cm):</label>
+                        <input type="number" id="waist" placeholder="e.g. 85" />
+                    </div>
+
+                    <div class="input-group" id="hip-row" style="display: none;">
+                        <label for="hip">Hip (cm):</label>
+                        <input type="number" id="hip" placeholder="e.g. 95" />
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" id="calc">Calculate</button>
+                        <button type="button" id="reset">Reset</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- BMR Calculator -->
+            <div class="card">
+                <h2>BMR Calculator</h2>
+                <form id="bmr-form">
+                    <div class="input-group">
+                        <label for="bmr-weight">Weight (kg):</label>
+                        <input type="number" id="bmr-weight" placeholder="e.g. 70" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="bmr-height">Height (cm):</label>
+                        <input type="number" id="bmr-height" placeholder="e.g. 175" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="bmr-age">Age (years):</label>
+                        <input type="number" id="bmr-age" placeholder="e.g. 25" />
+                    </div>
+
+                    <div class="input-group">
+                        <label>Sex:</label>
+                        <label><input type="radio" name="bmr-sex" value="male" checked /> Male</label>
+                        <label><input type="radio" name="bmr-sex" value="female" /> Female</label>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="activity">Activity Level:</label>
+                        <select id="activity">
+                            <option value="1.2">Sedentary (little to no exercise)</option>
+                            <option value="1.375">Light (1-3 days/week)</option>
+                            <option value="1.55">Moderate (3-5 days/week)</option>
+                            <option value="1.725">Active (6-7 days/week)</option>
+                            <option value="1.9">Very Active (intense training)</option>
+                        </select>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" id="bmr-calc">Calculate</button>
+                        <button type="button" id="bmr-reset">Reset</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="card results" id="results" style="display:none;">
+            <h2>Results</h2>
+            <p><strong>Body Fat:</strong> <span id="bf-percent">—</span></p>
+            <p><strong>Category:</strong> <span id="bf-category">—</span></p>
+            <p><strong>BMI:</strong> <span id="bmi">—</span></p>
+            <p><strong>Lean Mass:</strong> <span id="lean-mass">—</span></p>
+            <hr />
+            <p><strong>BMR:</strong> <span id="bmr-result">—</span> kcal/day</p>
+            <p><strong>Maintenance Calories:</strong> <span id="maintain-cal">—</span> kcal/day</p>
+            <p><strong>Weight Loss Goal:</strong> <span id="loss-cal">—</span> kcal/day</p>
+            <p><strong>Weight Gain Goal:</strong> <span id="gain-cal">—</span> kcal/day</p>
+
+            <div class="button-group">
+                <button id="copy">Copy Results</button>
+                <button id="save">Download Results</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made with ❤️ by Sandeep</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
